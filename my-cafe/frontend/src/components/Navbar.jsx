@@ -1,0 +1,57 @@
+import { useState } from 'react'
+import { Link, NavLink, useLocation } from 'react-router-dom'
+
+function Navbar() {
+  const [menuOpen, setMenuOpen] = useState(false)
+  const location = useLocation()
+  const closeMenu = () => setMenuOpen(false)
+
+  return (
+    <header className="site-header">
+      <div className="announcement">A little sweetness, a little spice — always made with love</div>
+      <div className="nav-shell">
+        <Link className="brand" to="/" aria-label="Café Placeholder home" onClick={closeMenu}>
+          <span className="brand-mark" aria-hidden="true">c.</span>
+          <span>
+            <span className="brand-name">Café Placeholder</span>
+            <span className="brand-caption">a neighbourhood kind of place</span>
+          </span>
+        </Link>
+
+        <nav aria-label="Main navigation">
+          <ul id="main-menu" className={`nav-links${menuOpen ? ' is-open' : ''}`}>
+            <li><NavLink to="/" end onClick={closeMenu}>Home</NavLink></li>
+            <li><NavLink to="/menu" className={location.pathname.startsWith('/menu') ? 'active' : ''} onClick={closeMenu}>Menu</NavLink></li>
+            <li><a href="/#our-story" onClick={closeMenu}>About</a></li>
+            <li><a href="/#contact" onClick={closeMenu}>Contact</a></li>
+          </ul>
+        </nav>
+
+        <div className="nav-actions">
+          <Link className="nav-login" to="/login">Log in</Link>
+          <Link className="nav-signup" to="/register">Sign up</Link>
+          <span className="cart-placeholder" role="img" aria-label="Shopping bag, coming soon">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 8h14l1 13H4L5 8Z" stroke="currentColor" strokeWidth="1.5" />
+              <path d="M9 9V6a3 3 0 0 1 6 0v3" stroke="currentColor" strokeWidth="1.5" />
+            </svg>
+          </span>
+        </div>
+
+        <button
+          className="mobile-toggle"
+          type="button"
+          aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-expanded={menuOpen}
+          aria-controls="main-menu"
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          <span />
+          <span />
+        </button>
+      </div>
+    </header>
+  )
+}
+
+export default Navbar
