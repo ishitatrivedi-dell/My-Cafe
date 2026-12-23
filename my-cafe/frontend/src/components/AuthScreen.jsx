@@ -1,4 +1,5 @@
 import AuthForm from './AuthForm.jsx'
+import imageUrls from '../data/imageUrls.js'
 
 function AuthScreen({ mode }) {
   const isRegister = mode === 'register'
@@ -7,8 +8,8 @@ function AuthScreen({ mode }) {
       <div className="auth-art">
         <img
           src={isRegister
-            ? 'https://images.unsplash.com/photo-1559925393-8be0ec4767c8?auto=format&fit=crop&w=1100&q=85'
-            : 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1100&q=85'}
+            ? imageUrls.auth.register
+            : imageUrls.hero}
           alt=""
         />
         <div className="auth-art-copy">

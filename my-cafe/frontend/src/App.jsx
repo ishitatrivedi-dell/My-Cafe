@@ -2,7 +2,6 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import Navbar from './components/Navbar.jsx'
 import Footer from './components/Footer.jsx'
 import Home from './pages/Home.jsx'
-import Menu from './pages/Menu.jsx'
 import DesiMenu from './pages/DesiMenu.jsx'
 import MulticuisineMenu from './pages/MulticuisineMenu.jsx'
 import Login from './pages/Login.jsx'
@@ -16,7 +15,6 @@ function SiteLayout() {
       <main>
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/menu" element={<Menu />} />
           <Route path="/menu/desi" element={<DesiMenu />} />
           <Route path="/menu/multicuisine" element={<MulticuisineMenu />} />
           <Route path="/login" element={<Login />} />

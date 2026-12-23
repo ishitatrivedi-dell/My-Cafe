@@ -21,7 +21,7 @@ function Navbar() {
         <nav aria-label="Main navigation">
           <ul id="main-menu" className={`nav-links${menuOpen ? ' is-open' : ''}`}>
             <li><NavLink to="/" end onClick={closeMenu}>Home</NavLink></li>
-            <li><NavLink to="/menu" className={location.pathname.startsWith('/menu') ? 'active' : ''} onClick={closeMenu}>Menu</NavLink></li>
+            <li><NavLink to="/#our-menu" className={location.pathname === '/' && location.hash === '#our-menu' ? 'active' : ''} onClick={closeMenu}>Menu</NavLink></li>
             <li><a href="/#our-story" onClick={closeMenu}>About</a></li>
             <li><a href="/#contact" onClick={closeMenu}>Contact</a></li>
           </ul>

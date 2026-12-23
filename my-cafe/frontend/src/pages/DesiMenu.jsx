@@ -1,17 +1,18 @@
 import CuisineCard from '../components/CuisineCard.jsx'
+import imageUrls from '../data/imageUrls.js'
 
 const sections = [
   {
     cuisine: 'North Indian',
     description: 'Slow-cooked comforts, fragrant rice, warm breads, and a little extra ghee.',
-    image: 'https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=900&q=85',
+    image: imageUrls.desiMenu.northIndian,
     number: '01',
     tone: 'pink',
   },
   {
     cuisine: 'South Indian',
     description: 'Crisp dosas, comforting bowls, and coconut-bright flavours worth slowing down for.',
-    image: 'https://images.unsplash.com/photo-1630383249896-424e482df921?auto=format&fit=crop&w=900&q=85',
+    image: imageUrls.desiMenu.southIndian,
     number: '02',
     tone: 'yellow',
   },
