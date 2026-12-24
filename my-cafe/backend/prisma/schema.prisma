@@ -1,0 +1,73 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum UserRole {
+  CUSTOMER
+  ADMIN
+}
+
+model User {
+  id           String   @id @default(cuid())
+  name         String
+  email        String   @unique
+  passwordHash String
+  role         UserRole @default(CUSTOMER)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Cuisine {
+  id          String       @id @default(cuid())
+  name        String
+  slug        String       @unique
+  subCuisines SubCuisine[]
+}
+
+model SubCuisine {
+  id        String     @id @default(cuid())
+  cuisineId String
+  name      String
+  slug      String     @unique
+  cuisine   Cuisine    @relation(fields: [cuisineId], references: [id], onDelete: Cascade)
+  menuItems MenuItem[]
+
+  @@unique([cuisineId, name])
+}
+
+model MealPeriod {
+  id        String               @id @default(cuid())
+  name      String
+  slug      String               @unique
+  menuItems MenuItemMealPeriod[]
+}
+
+model MenuItem {
+  id           String               @id @default(cuid())
+  subCuisineId String
+  name         String
+  description  String               @db.Text
+  price        Decimal              @db.Decimal(10, 2)
+  image        String?
+  isAvailable  Boolean              @default(true)
+  createdAt    DateTime             @default(now())
+  updatedAt    DateTime             @updatedAt
+  subCuisine   SubCuisine           @relation(fields: [subCuisineId], references: [id], onDelete: Cascade)
+  mealPeriods  MenuItemMealPeriod[]
+
+  @@index([subCuisineId, isAvailable])
+}
+
+model MenuItemMealPeriod {
+  menuItemId   String
+  mealPeriodId String
+  menuItem     MenuItem   @relation(fields: [menuItemId], references: [id], onDelete: Cascade)
+  mealPeriod   MealPeriod @relation(fields: [mealPeriodId], references: [id], onDelete: Cascade)
+
+  @@id([menuItemId, mealPeriodId])
+  @@index([mealPeriodId])
+}
