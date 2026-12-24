@@ -1,24 +1,45 @@
-import CuisineCard from '../components/CuisineCard.jsx'
+import { useEffect, useState } from 'react'
+import ApiStatus from '../components/ApiStatus.jsx'
+import SubCuisineCard from '../components/SubCuisineCard.jsx'
+import { getCuisine, getMenuApiErrorMessage } from '../api-routes/menu.api.js'
 import imageUrls from '../data/imageUrls.js'
 
-const sections = [
-  {
-    cuisine: 'North Indian',
+const subCuisinePresentations = {
+  'north-indian': {
     description: 'Slow-cooked comforts, fragrant rice, warm breads, and a little extra ghee.',
     image: imageUrls.desiMenu.northIndian,
-    number: '01',
     tone: 'pink',
   },
-  {
-    cuisine: 'South Indian',
+  'south-indian': {
     description: 'Crisp dosas, comforting bowls, and coconut-bright flavours worth slowing down for.',
     image: imageUrls.desiMenu.southIndian,
-    number: '02',
     tone: 'yellow',
   },
-]
+}
 
 function DesiMenu() {
+  const [cuisine, setCuisine] = useState(null)
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
+  const [retry, setRetry] = useState(0)
+
+  useEffect(() => {
+    const controller = new AbortController()
+    setLoading(true)
+    setError('')
+
+    getCuisine('desi', { signal: controller.signal })
+      .then(setCuisine)
+      .catch((requestError) => {
+        if (!controller.signal.aborted) setError(getMenuApiErrorMessage(requestError))
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setLoading(false)
+      })
+
+    return () => controller.abort()
+  }, [retry])
+
   return (
     <>
       <section className="page-hero">
@@ -39,9 +60,31 @@ function DesiMenu() {
       </section>
       <section className="cuisine-section">
         <div className="container">
-          <div className="cuisine-grid">
-            {sections.map((section) => <CuisineCard key={section.cuisine} {...section} to="/menu/desi" />)}
-          </div>
+          <ApiStatus loading={loading} error={error} onRetry={() => setRetry((value) => value + 1)} />
+          {!loading && !error && (
+            cuisine?.subCuisines.length
+              ? (
+                <div className="sub-cuisine-grid">
+                  {cuisine.subCuisines.map((subCuisine, index) => {
+                    const presentation = subCuisinePresentations[subCuisine.slug] ?? {
+                      description: 'Explore a regional collection of comforting dishes.',
+                      image: imageUrls.home.multicuisineCategory,
+                      tone: 'blue',
+                    }
+
+                    return (
+                      <SubCuisineCard
+                        key={subCuisine.id}
+                        subCuisine={subCuisine}
+                        number={String(index + 1).padStart(2, '0')}
+                        {...presentation}
+                      />
+                    )
+                  })}
+                </div>
+              )
+              : <p className="api-empty">No regional menus are available yet.</p>
+          )}
         </div>
       </section>
     </>

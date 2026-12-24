@@ -25,7 +25,7 @@ function Footer() {
         <div className="footer-col">
           <h3>Wander around</h3>
           <Link to="/">Home</Link>
-          <Link to="/#our-menu">Our menu</Link>
+          <Link to="/menu">Our menu</Link>
           <a href="/#our-story">Our story</a>
         </div>
         <div className="footer-col">

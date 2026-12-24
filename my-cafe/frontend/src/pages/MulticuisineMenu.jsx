@@ -1,5 +1,8 @@
+import { useEffect, useState } from 'react'
+import ApiStatus from '../components/ApiStatus.jsx'
 import CuisineCard from '../components/CuisineCard.jsx'
 import SectionHeading from '../components/SectionHeading.jsx'
+import { getCuisine, getMenuApiErrorMessage } from '../api-routes/menu.api.js'
 import imageUrls from '../data/imageUrls.js'
 
 const cuisines = [
@@ -31,16 +34,31 @@ const cuisines = [
     number: '04',
     tone: 'rose',
   },
-  {
-    cuisine: 'English',
-    description: 'Cosy afternoon teas and proper feel-good plates.',
-    image: imageUrls.multicuisineMenu.english,
-    number: '05',
-    tone: 'lavender',
-  },
 ]
 
 function MulticuisineMenu() {
+  const [cuisine, setCuisine] = useState(null)
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
+  const [retry, setRetry] = useState(0)
+
+  useEffect(() => {
+    const controller = new AbortController()
+    setLoading(true)
+    setError('')
+
+    getCuisine('multicuisine', { signal: controller.signal })
+      .then(setCuisine)
+      .catch((requestError) => {
+        if (!controller.signal.aborted) setError(getMenuApiErrorMessage(requestError))
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setLoading(false)
+      })
+
+    return () => controller.abort()
+  }, [retry])
+
   return (
     <>
       <section className="page-hero">
@@ -53,12 +71,21 @@ function MulticuisineMenu() {
       <section className="cuisine-section">
         <div className="container">
           <div className="multicuisine-intro">
-            <SectionHeading eyebrow="Take your pick" title={<>Five places.<br /><em>One happy table.</em></>} />
+            <SectionHeading eyebrow="Take your pick" title={<>Four places.<br /><em>One happy table.</em></>} />
             <p className="section-intro">Each corner of the world has a story to tell. Start wherever you like — we’ll save you a seat.</p>
           </div>
-          <div className="cuisine-grid">
-            {cuisines.map((cuisine) => <CuisineCard key={cuisine.cuisine} {...cuisine} />)}
-          </div>
+          <ApiStatus loading={loading} error={error} onRetry={() => setRetry((value) => value + 1)} />
+          {!loading && !error && cuisine && (
+            cuisine.subCuisines.length
+              ? (
+                <p className="api-empty">More multicuisine menus are coming soon.</p>
+              )
+              : (
+                <div className="cuisine-grid">
+                  {cuisines.map((item) => <CuisineCard key={item.cuisine} {...item} />)}
+                </div>
+              )
+          )}
         </div>
       </section>
     </>
