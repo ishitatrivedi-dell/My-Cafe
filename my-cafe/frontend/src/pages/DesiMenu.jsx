@@ -76,6 +76,7 @@ function DesiMenu() {
                       <SubCuisineCard
                         key={subCuisine.id}
                         subCuisine={subCuisine}
+                        cuisineSlug={cuisine.slug}
                         number={String(index + 1).padStart(2, '0')}
                         {...presentation}
                       />

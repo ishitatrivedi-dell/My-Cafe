@@ -1,10 +1,10 @@
 import { Link } from 'react-router-dom'
 
-function SubCuisineCard({ subCuisine, image, description, number, tone = 'pink' }) {
+function SubCuisineCard({ subCuisine, cuisineSlug, image, description, number, tone = 'pink' }) {
   return (
     <Link
       className={`cuisine-card sub-cuisine-card ${tone}`}
-      to={`/menu/${subCuisine.cuisine.slug}/${subCuisine.slug}`}
+      to={`/menu/${cuisineSlug}/${subCuisine.slug}`}
     >
       <div className="cuisine-image">
         <img src={image} alt={`${subCuisine.name} inspired food`} loading="lazy" />

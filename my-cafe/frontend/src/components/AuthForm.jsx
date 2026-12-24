@@ -1,10 +1,11 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
+import { getAuthApiErrorMessage } from '../api-routes/auth.api.js'
+import { useAuth } from '../context/useAuth.js'
 
 const INITIAL_VALUES = {
   fullName: '',
   email: '',
-  phone: '',
   password: '',
   confirmPassword: '',
   terms: false,
@@ -13,6 +14,8 @@ const INITIAL_VALUES = {
 
 function AuthForm({ mode }) {
   const isRegister = mode === 'register'
+  const navigate = useNavigate()
+  const { login, register } = useAuth()
   const [values, setValues] = useState(INITIAL_VALUES)
   const [visible, setVisible] = useState({ password: false, confirmPassword: false })
   const [errors, setErrors] = useState({})
@@ -28,33 +31,54 @@ function AuthForm({ mode }) {
 
   function validate() {
     const nextErrors = {}
-    if (isRegister && !values.fullName.trim()) nextErrors.fullName = 'Please enter your name.'
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email)) nextErrors.email = 'Enter a valid email address.'
-    if (isRegister && !/^[+\d\s()-]{7,20}$/.test(values.phone.trim())) {
-      nextErrors.phone = 'Enter a valid phone number.'
+    if (isRegister && values.fullName.trim().length < 2) {
+      nextErrors.fullName = 'Please enter at least 2 characters for your name.'
     }
-    if (values.password.length < 8) nextErrors.password = 'Use at least 8 characters for your password.'
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email)) {
+      nextErrors.email = 'Enter a valid email address.'
+    }
+    if (values.password.length < 8) {
+      nextErrors.password = 'Use at least 8 characters for your password.'
+    }
+    if (values.password.length > 72) {
+      nextErrors.password = 'Use no more than 72 characters for your password.'
+    }
     if (isRegister && values.confirmPassword !== values.password) {
       nextErrors.confirmPassword = 'Your passwords do not match.'
     }
-    if (isRegister && !values.terms) nextErrors.terms = 'Please agree to the terms to continue.'
+    if (isRegister && !values.terms) {
+      nextErrors.terms = 'Please agree to the terms to continue.'
+    }
     return nextErrors
   }
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault()
+    if (loading) return
+
     const nextErrors = validate()
     setErrors(nextErrors)
     setMessage('')
     if (Object.keys(nextErrors).length) return
 
     setLoading(true)
-    window.setTimeout(() => {
+    try {
+      if (isRegister) {
+        await register({
+          name: values.fullName.trim(),
+          email: values.email.trim(),
+          password: values.password,
+        })
+        setMessage('Your account has been created. You are now logged in.')
+      } else {
+        await login({ email: values.email.trim(), password: values.password })
+        navigate('/')
+      }
+    } catch (error) {
+      setMessage(getAuthApiErrorMessage(error))
+    } finally {
       setLoading(false)
-      setMessage(isRegister
-        ? 'Lovely! Your demo account details are ready. No account has been created.'
-        : 'You’re all set for this demo. No sign-in request was sent.')
-    }, 650)
+    }
   }
 
   function passwordField(name, label, autoComplete) {
@@ -112,14 +136,6 @@ function AuthForm({ mode }) {
           {errors.email && <p className="form-error">{errors.email}</p>}
         </div>
 
-        {isRegister && (
-          <div className="form-field">
-            <label htmlFor="phone">Phone number</label>
-            <input id="phone" name="phone" type="tel" value={values.phone} onChange={updateValue} autoComplete="tel" placeholder="+91 00000 00000" required aria-invalid={Boolean(errors.phone)} />
-            {errors.phone && <p className="form-error">{errors.phone}</p>}
-          </div>
-        )}
-
         {passwordField('password', 'Password', isRegister ? 'new-password' : 'current-password')}
         {isRegister && passwordField('confirmPassword', 'Confirm password', 'new-password')}
 
@@ -129,7 +145,7 @@ function AuthForm({ mode }) {
               <input type="checkbox" name="remember" checked={values.remember} onChange={updateValue} />
               Remember me
             </label>
-            <button type="button" className="form-options-link" onClick={() => setMessage('Password reset is a visual placeholder for this frontend demo.')}>Forgot password?</button>
+            <button type="button" className="form-options-link" onClick={() => setMessage('Password reset is not available yet.')}>Forgot password?</button>
           </div>
         ) : (
           <div>
@@ -152,7 +168,7 @@ function AuthForm({ mode }) {
         {isRegister ? 'Already have a little account? ' : 'New around here? '}
         <Link to={isRegister ? '/login' : '/register'}>{isRegister ? 'Log in' : 'Create one'}</Link>
       </p>
-      <p className="auth-disclaimer">Frontend preview only — your details stay in this page and are never sent anywhere.</p>
+      <p className="auth-disclaimer">Your authentication token is stored in this browser to keep you signed in.</p>
     </div>
   )
 }

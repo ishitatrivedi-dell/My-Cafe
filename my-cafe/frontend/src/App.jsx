@@ -9,6 +9,7 @@ import SubCuisineMenu from './pages/SubCuisineMenu.jsx'
 import MenuItemDetail from './pages/MenuItemDetail.jsx'
 import Login from './pages/Login.jsx'
 import Register from './pages/Register.jsx'
+import { AuthProvider } from './context/AuthContext.jsx'
 import './App.css'
 
 function SiteLayout() {
@@ -35,9 +36,11 @@ function SiteLayout() {
 
 function App() {
   return (
-    <BrowserRouter>
-      <SiteLayout />
-    </BrowserRouter>
+    <AuthProvider>
+      <BrowserRouter>
+        <SiteLayout />
+      </BrowserRouter>
+    </AuthProvider>
   )
 }
 

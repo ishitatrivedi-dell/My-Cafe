@@ -109,6 +109,11 @@ function SubCuisineMenu() {
                   <h2 className="menu-items-heading">
                     {subCuisine.name} for {selectedMealPeriod.replaceAll('-', ' ')}
                   </h2>
+                  {!itemsLoading && !itemsError && items.length > 0 && (
+                    <p className="menu-items-count">
+                      {items.length} {items.length === 1 ? 'dish' : 'dishes'} available
+                    </p>
+                  )}
                   <ApiStatus
                     loading={itemsLoading}
                     error={itemsError}

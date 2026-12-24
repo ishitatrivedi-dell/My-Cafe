@@ -1,10 +1,18 @@
 import { useState } from 'react'
-import { Link, NavLink, useLocation } from 'react-router-dom'
+import { Link, NavLink, useNavigate } from 'react-router-dom'
+import { useAuth } from '../context/useAuth.js'
 
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
-  const location = useLocation()
+  const navigate = useNavigate()
+  const { user, isAuthenticated, logout } = useAuth()
   const closeMenu = () => setMenuOpen(false)
+
+  function handleLogout() {
+    logout()
+    closeMenu()
+    navigate('/')
+  }
 
   return (
     <header className="site-header">
@@ -28,8 +36,17 @@ function Navbar() {
         </nav>
 
         <div className="nav-actions">
-          <Link className="nav-login" to="/login">Log in</Link>
-          <Link className="nav-signup" to="/register">Sign up</Link>
+          {isAuthenticated ? (
+            <>
+              <span className="nav-user" title={user?.email}>{user?.name ?? 'Account'}</span>
+              <button className="nav-signup nav-logout" type="button" onClick={handleLogout}>Log out</button>
+            </>
+          ) : (
+            <>
+              <Link className="nav-login" to="/login" onClick={closeMenu}>Log in</Link>
+              <Link className="nav-signup" to="/register" onClick={closeMenu}>Sign up</Link>
+            </>
+          )}
           <span className="cart-placeholder" role="img" aria-label="Shopping bag, coming soon">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path d="M5 8h14l1 13H4L5 8Z" stroke="currentColor" strokeWidth="1.5" />

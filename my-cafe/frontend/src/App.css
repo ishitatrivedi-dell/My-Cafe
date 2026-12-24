@@ -137,6 +137,21 @@
   background: var(--burgundy);
 }
 
+.nav-user {
+  max-width: 120px;
+  overflow: hidden;
+  color: var(--burgundy);
+  font-size: 12px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nav-logout {
+  cursor: pointer;
+  background: transparent;
+}
+
 .cart-placeholder {
   display: inline-flex;
   align-items: center;
@@ -944,9 +959,17 @@
   text-transform: capitalize;
 }
 
+.menu-items-count {
+  margin: -14px 0 24px;
+  color: #806b5e;
+  font-size: 11px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
 .food-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 22px;
 }
 
@@ -1501,7 +1524,7 @@
   }
 
   .food-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .auth-page {
