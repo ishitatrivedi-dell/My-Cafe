@@ -16,23 +16,217 @@ const mealPeriods = [
   { name: 'Dinner', slug: 'dinner' },
 ]
 
-const menuItems = [
-  {
-    id: 'seed-north-aloo-paratha',
-    name: 'Aloo Paratha',
-    description: 'Whole-wheat flatbread stuffed with spiced potato, served with yogurt.',
-    price: '110.00',
-    subCuisineSlug: 'north-indian',
-    mealPeriodSlugs: ['breakfast'],
-  },
-  {
-    id: 'seed-north-chana-masala',
-    name: 'Chana Masala',
-    description: 'Slow-cooked chickpeas with tomato, ginger, and warming spices.',
-    price: '160.00',
-    subCuisineSlug: 'north-indian',
-    mealPeriodSlugs: ['lunch', 'dinner'],
-  },
+const ALL_DAY = ['breakfast', 'lunch', 'dinner']
+const northIndianItems = []
+
+function addItems(section, mealPeriodSlugs, rows) {
+  for (const row of rows) {
+    const [name, price] = row.split('|')
+    northIndianItems.push({
+      name,
+      price: `${price}.00`,
+      section,
+      mealPeriodSlugs,
+    })
+  }
+}
+
+addItems('Parathas', ['breakfast'], [
+  'Aloo Paratha|80',
+  'Paneer Paratha|110',
+  'Gobi Paratha|90',
+  'Onion Paratha|80',
+  'Mix Veg Paratha|100',
+  'Cheese Paratha|120',
+  'Mooli Paratha|90',
+  'Laccha Paratha|70',
+  'Sattu Paratha|100',
+  'Ajwain Paratha|75',
+])
+
+addItems('Chole & Poori', ['breakfast'], [
+  'Chole Bhature|120',
+  'Chole Poori|100',
+  'Aloo Poori|90',
+  'Bedmi Poori|110',
+  'Masala Poori|90',
+  'Chana Kulcha|110',
+  'Amritsari Chole Kulche|130',
+])
+
+addItems('Breakfast Specials', ['breakfast'], [
+  'Kanda Poha|60',
+  'Indori Poha|70',
+  'Vegetable Upma|70',
+  'Bread Pakora|60',
+  'Aloo Sandwich|80',
+  'Bombay Masala Sandwich|100',
+  'Cheese Sandwich|110',
+  'Paneer Sandwich|120',
+  'Besan Chilla|80',
+  'Paneer Chilla|110',
+  'Moong Dal Chilla|90',
+  'Dahi Wale Aloo|100',
+])
+
+addItems('Paneer Specials', ['lunch', 'dinner'], [
+  'Paneer Butter Masala|190',
+  'Shahi Paneer|180',
+  'Kadai Paneer|190',
+  'Paneer Lababdar|200',
+  'Palak Paneer|170',
+  'Matar Paneer|170',
+  'Paneer Tikka Masala|210',
+  'Paneer Bhurji|180',
+  'Handi Paneer|200',
+  'Achari Paneer|190',
+  'Malai Kofta|190',
+  'Paneer Do Pyaza|190',
+  'Chilli Paneer Gravy|180',
+])
+
+addItems('Dal Specials', ['lunch', 'dinner'], [
+  'Dal Makhani|160',
+  'Dal Tadka|120',
+  'Dal Fry|120',
+  'Yellow Dal|110',
+  'Punjabi Chole|130',
+  'Rajma Masala|140',
+  'Amritsari Dal|150',
+  'Dal Panchmel|150',
+  'Dal Palak|140',
+])
+
+addItems('Vegetable Curries', ['lunch', 'dinner'], [
+  'Mix Veg|140',
+  'Aloo Gobi|130',
+  'Bhindi Masala|140',
+  'Dum Aloo|150',
+  'Veg Kolhapuri|160',
+  'Veg Handi|170',
+  'Mushroom Masala|180',
+  'Mushroom Matar|170',
+  'Baingan Bharta|140',
+  'Aloo Matar|130',
+  'Navratan Korma|180',
+  'Sev Tameta|130',
+  'Undhiyu (seasonal)|160',
+])
+
+addItems('Rice & Biryani', ['lunch', 'dinner'], [
+  'Steamed Rice|70',
+  'Jeera Rice|90',
+  'Veg Pulao|120',
+  'Peas Pulao|110',
+  'Kashmiri Pulao|150',
+  'Veg Biryani|150',
+  'Paneer Biryani|180',
+  'Dum Biryani|170',
+  'Masala Khichdi|110',
+  'Dal Khichdi|120',
+  'Rajma Rice|130',
+  'Chole Rice|130',
+])
+
+addItems('Indian Breads', ['lunch', 'dinner', 'breakfast'], [
+  'Tawa Roti|15',
+  'Butter Roti|20',
+  'Plain Naan|35',
+  'Butter Naan|45',
+  'Garlic Naan|55',
+  'Cheese Naan|70',
+  'Laccha Paratha|45',
+  'Pudina Paratha|45',
+  'Missi Roti|35',
+  'Kulcha|40',
+  'Stuffed Kulcha|70',
+  'Makki Ki Roti|40',
+])
+
+addItems('Dinner Specials', ['dinner'], [
+  'Veg Diwani Handi|180',
+  'Veg Jaipuri|170',
+  'Dum Aloo Kashmiri|170',
+  'Chana Masala|140',
+])
+
+addItems('Chaat', ALL_DAY, [
+  'Pani Puri|50',
+  'Dahi Puri|70',
+  'Sev Puri|60',
+  'Bhel Puri|60',
+  'Sukha Bhel|50',
+  'Papdi Chaat|70',
+  'Aloo Tikki Chaat|70',
+  'Raj Kachori|90',
+  'Dahi Bhalla|80',
+  'Samosa Chaat|80',
+  'Palak Patta Chaat|90',
+  'Basket Chaat|100',
+])
+
+addItems('Fried Snacks', ALL_DAY, [
+  'Samosa (2 pcs)|40',
+  'Kachori (2 pcs)|50',
+  'Onion Pakora|60',
+  'Paneer Pakora|90',
+  'Bread Pakora|50',
+  'Aloo Bonda|50',
+  'Veg Cutlet|60',
+  'Hara Bhara Kebab|90',
+  'Cheese Corn Balls|100',
+  'Crispy Potato|90',
+  'Veg Spring Roll|100',
+])
+
+addItems('Pav & Kulcha Specials', ALL_DAY, [
+  'Pav Bhaji|100',
+  'Cheese Pav Bhaji|130',
+  'Masala Pav|80',
+  'Vada Pav|40',
+  'Dabeli|40',
+  'Butter Dabeli|50',
+  'Chole Kulche|100',
+  'Amritsari Kulcha|120',
+])
+
+addItems('Thalis', ALL_DAY, [
+  'Mini North Indian Thali|149',
+  'Regular Punjabi Thali|179',
+  'Special Paneer Thali|219',
+  'Deluxe North Indian Thali|249',
+  'Gujarati-North Indian Fusion Thali|199',
+])
+
+addItems('Combos', ALL_DAY, [
+  'Dal Rice Combo|110',
+  'Rajma Rice Combo|130',
+  'Chole Rice Combo|130',
+  'Kadhi Rice Combo|120',
+  'Chole Bhature Combo|140',
+  'Aloo Paratha Curd Combo|110',
+  'Paneer Paratha Combo|140',
+  'Paneer Naan Combo|170',
+  'Dal Makhani Rice Combo|160',
+  'Veg Pulao Raita Combo|140',
+])
+
+addItems('Indian Sweets', ALL_DAY, [
+  'Gulab Jamun (2 pcs)|40',
+  'Kala Jamun (2 pcs)|50',
+  'Rasmalai (2 pcs)|70',
+  'Jalebi|50',
+  'Rabri|80',
+  'Gajar Halwa|70',
+  'Moong Dal Halwa|80',
+  'Kesar Kheer|60',
+  'Phirni|70',
+  'Shahi Tukda|90',
+  'Kulfi|50',
+  'Matka Kulfi|70',
+])
+
+const southIndianItems = [
   {
     id: 'seed-south-idli-sambar',
     name: 'Idli with Sambar',
@@ -50,6 +244,50 @@ const menuItems = [
     mealPeriodSlugs: ['lunch', 'dinner'],
   },
 ]
+
+function slugify(value) {
+  return value
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')
+}
+
+function normalizeName(name) {
+  if (/^Lachha Paratha$/i.test(name)) return 'Laccha Paratha'
+  return name
+}
+
+const mergedNorthIndianItems = new Map()
+for (const item of northIndianItems) {
+  const name = normalizeName(item.name)
+  const key = name.toLowerCase()
+  if (mergedNorthIndianItems.has(key)) {
+    const existing = mergedNorthIndianItems.get(key)
+    existing.mealPeriodSlugs = [...new Set([
+      ...existing.mealPeriodSlugs,
+      ...item.mealPeriodSlugs,
+    ])]
+    existing.sections = [...new Set([...existing.sections, item.section])]
+    continue
+  }
+
+  mergedNorthIndianItems.set(key, {
+    ...item,
+    name,
+    sections: [item.section],
+  })
+}
+
+const northItems = [...mergedNorthIndianItems.values()].map((item) => ({
+  id: `seed-north-${slugify(item.name)}`,
+  name: item.name,
+  description: `${item.sections.join(' / ')} — vegetarian North Indian café dish.`,
+  price: item.price,
+  subCuisineSlug: 'north-indian',
+  mealPeriodSlugs: item.mealPeriodSlugs,
+}))
+
+const menuItems = [...northItems, ...southIndianItems]
 
 async function seed() {
   const cuisineIds = new Map()
@@ -89,6 +327,26 @@ async function seed() {
     mealPeriodIds.set(mealPeriod.slug, savedMealPeriod.id)
   }
 
+  const northSubCuisineId = subCuisineIds.get('north-indian')
+  const targetNorthIds = new Set(northItems.map((item) => item.id))
+  const existingSeedNorthItems = await prisma.menuItem.findMany({
+    where: {
+      subCuisineId: northSubCuisineId,
+      id: { startsWith: 'seed-north-' },
+    },
+    select: { id: true },
+  })
+
+  await prisma.menuItem.deleteMany({
+    where: {
+      id: {
+        in: existingSeedNorthItems
+          .map((item) => item.id)
+          .filter((id) => !targetNorthIds.has(id)),
+      },
+    },
+  })
+
   for (const item of menuItems) {
     await prisma.menuItem.upsert({
       where: { id: item.id },
@@ -117,7 +375,7 @@ async function seed() {
     })
   }
 
-  console.log('Seeded cuisines, meal periods, and four sample vegetarian menu items.')
+  console.log(`Seeded ${northItems.length} North Indian and ${southIndianItems.length} South Indian menu items.`)
 }
 
 try {
