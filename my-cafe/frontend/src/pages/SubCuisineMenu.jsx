@@ -21,6 +21,14 @@ function SubCuisineMenu() {
 
   useEffect(() => {
     const controller = new AbortController()
+
+    if (!['north-indian', 'south-indian'].includes(subCuisineSlug)) {
+      setSubCuisineLoading(false)
+      setSubCuisineError('This regional menu is not available for now.')
+      setSubCuisine(null)
+      return undefined
+    }
+
     setSubCuisineLoading(true)
     setSubCuisineError('')
     setSubCuisine(null)
@@ -44,6 +52,13 @@ function SubCuisineMenu() {
   }, [cuisineSlug, subCuisineSlug, retry])
 
   useEffect(() => {
+    if (!['north-indian', 'south-indian'].includes(subCuisineSlug)) {
+      setItems([])
+      setItemsError('')
+      setItemsLoading(false)
+      return undefined
+    }
+
     if (!selectedMealPeriod) {
       setItems([])
       setItemsError('')
@@ -67,6 +82,20 @@ function SubCuisineMenu() {
     return () => controller.abort()
   }, [subCuisineSlug, selectedMealPeriod, retry])
 
+
+  const groupedItems = items.reduce((groups, item) => {
+    const categoryName = item.category?.name
+      || item.description?.split(' — ')[0]
+      || 'Other Items'
+
+    if (!groups[categoryName]) {
+      groups[categoryName] = []
+    }
+
+    groups[categoryName].push(item)
+
+    return groups
+  }, {})
   const fallbackImage = subCuisineSlug === 'north-indian'
     ? imageUrls.desiMenu.northIndian
     : imageUrls.desiMenu.southIndian
@@ -122,11 +151,45 @@ function SubCuisineMenu() {
                   {!itemsLoading && !itemsError && (
                     items.length
                       ? (
-                        <div className="food-grid">
-                          {items.map((item) => (
-                            <FoodCard key={item.id} item={item} fallbackImage={fallbackImage} />
-                          ))}
-                        </div>
+                        subCuisineSlug === 'south-indian'
+                          ? (
+                            <div className="menu-category-list">
+                              {Object.entries(groupedItems).map(([categoryName, categoryItems]) => (
+                                <section className="menu-category" key={categoryName}>
+                                  <h3 className="menu-category-title">{categoryName}</h3>
+                                  <div className="food-grid south-menu-grid">
+                                    {categoryItems.map((item) => (
+                                      <article className="south-menu-item" key={item.id}>
+                                        <img
+                                          className="south-menu-item-photo"
+                                          src={item.image ?? fallbackImage}
+                                          alt={item.name}
+                                          loading="lazy"
+                                        />
+                                        <div className="south-menu-item-details">
+                                          <div className="south-menu-item-heading">
+                                            <h4>{item.name}</h4>
+                                            <span className="veg-indicator" aria-label="Vegetarian">Vegetarian</span>
+                                          </div>
+                                          {item.description && <p>{item.description}</p>}
+                                        </div>
+                                        <span className="south-menu-price">
+                                          {Number(item.price) === 0 ? 'Price TBC' : `₹${Number(item.price).toFixed(0)}`}
+                                        </span>
+                                      </article>
+                                    ))}
+                                  </div>
+                                </section>
+                              ))}
+                            </div>
+                          )
+                          : (
+                            <div className="food-grid">
+                              {items.map((item) => (
+                                <FoodCard key={item.id} item={item} fallbackImage={fallbackImage} />
+                              ))}
+                            </div>
+                          )
                       )
                       : <p className="api-empty">No dishes are available for this meal period yet.</p>
                   )}

@@ -973,6 +973,85 @@
   gap: 22px;
 }
 
+.menu-category-list {
+  display: grid;
+  gap: 36px;
+}
+
+.menu-category-title {
+  margin: 0 0 16px;
+  color: var(--burgundy);
+  font-family: var(--serif);
+  font-size: 28px;
+  font-weight: 400;
+}
+
+.south-menu-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.south-menu-item {
+  min-width: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px;
+  background: #f7f1e8;
+}
+
+.south-menu-item-photo {
+  width: 84px;
+  height: 84px;
+  flex: 0 0 84px;
+  object-fit: cover;
+  background: #e8d9c6;
+}
+
+.south-menu-item-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.south-menu-item-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.south-menu-item-heading h4 {
+  margin: 0;
+  color: var(--burgundy);
+  font-family: var(--serif);
+  font-size: 21px;
+  font-weight: 400;
+}
+
+.south-menu-item-details p {
+  margin: 8px 0 0;
+  color: #756456;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.veg-indicator {
+  display: inline-flex;
+  padding: 3px 7px;
+  border: 1px solid #3f7a44;
+  color: #3f7a44;
+  font-size: 9px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.south-menu-price {
+  color: var(--burgundy);
+  font-family: var(--serif);
+  font-size: 18px;
+  white-space: nowrap;
+}
+
 .food-card {
   min-width: 0;
   display: grid;
