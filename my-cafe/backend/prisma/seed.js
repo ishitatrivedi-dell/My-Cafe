@@ -226,24 +226,127 @@ addItems('Indian Sweets', ALL_DAY, [
   'Matka Kulfi|70',
 ])
 
-const southIndianItems = [
-  {
-    id: 'seed-south-idli-sambar',
-    name: 'Idli with Sambar',
-    description: 'Steamed rice cakes served with lentil and vegetable sambar.',
-    price: '100.00',
-    subCuisineSlug: 'south-indian',
-    mealPeriodSlugs: ['breakfast'],
-  },
-  {
-    id: 'seed-south-lemon-rice',
-    name: 'Lemon Rice',
-    description: 'Rice tempered with lemon, curry leaves, mustard seeds, and peanuts.',
-    price: '130.00',
-    subCuisineSlug: 'south-indian',
-    mealPeriodSlugs: ['lunch', 'dinner'],
-  },
-]
+const southIndianItems = []
+
+function addSouthItems(section, mealPeriodSlugs, names) {
+  for (const name of names) {
+    southIndianItems.push({
+      name,
+      price: '0.00',
+      section,
+      mealPeriodSlugs,
+    })
+  }
+}
+
+addSouthItems('Breakfast', ['breakfast'], [
+  'Plain Idli',
+  'Mini Idli',
+  'Thatte Idli',
+  'Medu Vada',
+  'Plain Dosa',
+  'Masala Dosa',
+  'Mysore Masala Dosa',
+  'Rava Dosa',
+  'Onion Rava Dosa',
+  'Set Dosa',
+  'Paper Dosa',
+  'Podi Idli',
+  'Pesarattu',
+  'Upma',
+  'Vegetable Upma',
+  'Ven Pongal',
+  'Appam',
+  'Vegetable Uttapam',
+  'Onion Uttapam',
+  'Tomato Uttapam',
+])
+
+addSouthItems('Breakfast Combos', ['breakfast'], [
+  'Idli + Medu Vada + Sambar',
+  'Masala Dosa Combo',
+  'Mini Idli + Sambar',
+  'Set Dosa Combo',
+  'Pongal + Vada Combo',
+  'Uttapam Combo',
+])
+
+addSouthItems('Lunch', ['lunch'], [
+  'South Indian Veg Meals',
+  'Sambar Rice',
+  'Rasam Rice',
+  'Curd Rice',
+  'Lemon Rice',
+  'Tamarind Rice',
+  'Coconut Rice',
+  'Tomato Rice',
+  'Bisibele Bath',
+  'Vegetable Sambar',
+  'Drumstick Sambar',
+  'Mor Kuzhambu',
+  'Avial',
+  'Vegetable Kootu',
+  'Poriyal',
+  'Beans Thoran',
+  'Potato Fry',
+  'Cabbage Poriyal',
+  'Kerala Veg Stew',
+  'Andhra Pappu',
+])
+
+addSouthItems('Lunch Accompaniments', ['lunch'], [
+  'Steamed Rice',
+  'Ghee Rice',
+  'Sambar',
+  'Rasam',
+  'Curd',
+  'Papad',
+  'Pickle',
+  'Coconut Chutney',
+])
+
+addSouthItems('Lunch Combos', ['lunch'], [
+  'Mini South Indian Meals',
+  'Full South Indian Meals',
+  'Sambar Rice + Papad',
+  'Rasam Rice + Potato Fry',
+  'Curd Rice + Pickle',
+  'Bisibele Bath Combo',
+  'Lemon Rice + Medu Vada',
+])
+
+addSouthItems('Dinner', ['dinner'], [
+  'Ghee Roast Dosa',
+  'Onion Dosa',
+  'Mysore Masala Dosa',
+  'Cheese Dosa',
+  'Paneer Dosa',
+  'Podi Dosa',
+  'Rava Masala Dosa',
+  'Set Dosa',
+  'Vegetable Uttapam',
+  'Onion Uttapam',
+  'Tomato Uttapam',
+  'Appam',
+  'Vegetable Stew',
+  'Kerala Parotta',
+  'Veg Kurma',
+  'Idiyappam',
+  'Puttu',
+  'Vegetable Pulao',
+  'Coconut Rice',
+  'Tomato Rice',
+])
+
+addSouthItems('Dinner Combos', ['dinner'], [
+  'Ghee Roast Dosa Combo',
+  'Mysore Masala Dosa Combo',
+  'Appam + Vegetable Stew',
+  'Kerala Parotta + Veg Kurma',
+  'Idiyappam + Vegetable Stew',
+  'Podi Dosa Combo',
+  'Uttapam Combo',
+])
 
 function slugify(value) {
   return value
@@ -287,7 +390,35 @@ const northItems = [...mergedNorthIndianItems.values()].map((item) => ({
   mealPeriodSlugs: item.mealPeriodSlugs,
 }))
 
-const menuItems = [...northItems, ...southIndianItems]
+const mergedSouthIndianItems = new Map()
+for (const item of southIndianItems) {
+  const key = item.name.toLowerCase()
+  if (mergedSouthIndianItems.has(key)) {
+    const existing = mergedSouthIndianItems.get(key)
+    existing.mealPeriodSlugs = [...new Set([
+      ...existing.mealPeriodSlugs,
+      ...item.mealPeriodSlugs,
+    ])]
+    existing.sections = [...new Set([...existing.sections, item.section])]
+    continue
+  }
+
+  mergedSouthIndianItems.set(key, {
+    ...item,
+    sections: [item.section],
+  })
+}
+
+const southItems = [...mergedSouthIndianItems.values()].map((item) => ({
+  id: `seed-south-${slugify(item.name)}`,
+  name: item.name,
+  description: `${item.sections.join(' / ')} — vegetarian South Indian café dish. Price to be confirmed.`,
+  price: item.price,
+  subCuisineSlug: 'south-indian',
+  mealPeriodSlugs: item.mealPeriodSlugs,
+}))
+
+const menuItems = [...northItems, ...southItems]
 
 async function seed() {
   const cuisineIds = new Map()
@@ -347,6 +478,26 @@ async function seed() {
     },
   })
 
+  const southSubCuisineId = subCuisineIds.get('south-indian')
+  const targetSouthIds = new Set(southItems.map((item) => item.id))
+  const existingSeedSouthItems = await prisma.menuItem.findMany({
+    where: {
+      subCuisineId: southSubCuisineId,
+      id: { startsWith: 'seed-south-' },
+    },
+    select: { id: true },
+  })
+
+  await prisma.menuItem.deleteMany({
+    where: {
+      id: {
+        in: existingSeedSouthItems
+          .map((item) => item.id)
+          .filter((id) => !targetSouthIds.has(id)),
+      },
+    },
+  })
+
   for (const item of menuItems) {
     await prisma.menuItem.upsert({
       where: { id: item.id },
@@ -375,7 +526,7 @@ async function seed() {
     })
   }
 
-  console.log(`Seeded ${northItems.length} North Indian and ${southIndianItems.length} South Indian menu items.`)
+  console.log(`Seeded ${northItems.length} North Indian and ${southItems.length} South Indian menu items.`)
 }
 
 try {
