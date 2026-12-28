@@ -8,6 +8,7 @@ import imageUrls from '../data/imageUrls.js'
 const cuisines = [
   {
     cuisine: 'Italian',
+    slug: 'italian',
     description: 'Pasta, pizza, and a little romance on every plate.',
     image: imageUrls.multicuisineMenu.italian,
     number: '01',
@@ -15,6 +16,7 @@ const cuisines = [
   },
   {
     cuisine: 'Mexican',
+    slug: 'mexican',
     description: 'Bright, lively bites with a squeeze of lime.',
     image: imageUrls.multicuisineMenu.mexican,
     number: '02',
@@ -22,6 +24,7 @@ const cuisines = [
   },
   {
     cuisine: 'American',
+    slug: 'american',
     description: 'Big-hearted classics, from burgers to brunch.',
     image: imageUrls.multicuisineMenu.american,
     number: '03',
@@ -29,6 +32,7 @@ const cuisines = [
   },
   {
     cuisine: 'Chinese',
+    slug: 'chinese',
     description: 'Wok-tossed, shared generously, gone in a flash.',
     image: imageUrls.multicuisineMenu.chinese,
     number: '04',
@@ -37,7 +41,6 @@ const cuisines = [
 ]
 
 function MulticuisineMenu() {
-  const [cuisine, setCuisine] = useState(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [retry, setRetry] = useState(0)
@@ -48,7 +51,9 @@ function MulticuisineMenu() {
     setError('')
 
     getCuisine('multicuisine', { signal: controller.signal })
-      .then(setCuisine)
+      .then((result) => {
+        if (!result) setError('The Multicuisine menu could not be found.')
+      })
       .catch((requestError) => {
         if (!controller.signal.aborted) setError(getMenuApiErrorMessage(requestError))
       })
@@ -75,16 +80,16 @@ function MulticuisineMenu() {
             <p className="section-intro">Each corner of the world has a story to tell. Start wherever you like — we’ll save you a seat.</p>
           </div>
           <ApiStatus loading={loading} error={error} onRetry={() => setRetry((value) => value + 1)} />
-          {!loading && !error && cuisine && (
-            cuisine.subCuisines.length
-              ? (
-                <p className="api-empty">More multicuisine menus are coming soon.</p>
-              )
-              : (
-                <div className="cuisine-grid">
-                  {cuisines.map((item) => <CuisineCard key={item.cuisine} {...item} />)}
-                </div>
-              )
+          {!loading && (
+            <div className="cuisine-grid">
+              {cuisines.map((item) => (
+                <CuisineCard
+                  key={item.cuisine}
+                  {...item}
+                  to={`/menu/multicuisine/${item.slug}`}
+                />
+              ))}
+            </div>
           )}
         </div>
       </section>

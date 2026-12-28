@@ -22,7 +22,7 @@ function SubCuisineMenu() {
   useEffect(() => {
     const controller = new AbortController()
 
-    if (!['north-indian', 'south-indian'].includes(subCuisineSlug)) {
+    if (!['north-indian', 'south-indian', 'italian', 'mexican', 'american', 'chinese'].includes(subCuisineSlug)) {
       setSubCuisineLoading(false)
       setSubCuisineError('This regional menu is not available for now.')
       setSubCuisine(null)
@@ -52,7 +52,7 @@ function SubCuisineMenu() {
   }, [cuisineSlug, subCuisineSlug, retry])
 
   useEffect(() => {
-    if (!['north-indian', 'south-indian'].includes(subCuisineSlug)) {
+    if (!['north-indian', 'south-indian', 'italian', 'mexican', 'american', 'chinese'].includes(subCuisineSlug)) {
       setItems([])
       setItemsError('')
       setItemsLoading(false)
@@ -98,7 +98,9 @@ function SubCuisineMenu() {
   }, {})
   const fallbackImage = subCuisineSlug === 'north-indian'
     ? imageUrls.desiMenu.northIndian
-    : imageUrls.desiMenu.southIndian
+    : subCuisineSlug === 'south-indian'
+      ? imageUrls.desiMenu.southIndian
+      : imageUrls.multicuisineMenu[subCuisineSlug]
 
   return (
     <>
@@ -186,7 +188,12 @@ function SubCuisineMenu() {
                           : (
                             <div className="food-grid">
                               {items.map((item) => (
-                                <FoodCard key={item.id} item={item} fallbackImage={fallbackImage} />
+                                <FoodCard
+                                  key={item.id}
+                                  item={item}
+                                  fallbackImage={fallbackImage}
+                                  vegetarian={cuisineSlug === 'multicuisine'}
+                                />
                               ))}
                             </div>
                           )
