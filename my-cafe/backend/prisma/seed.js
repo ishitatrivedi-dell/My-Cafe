@@ -8,6 +8,10 @@ const cuisines = [
 const subCuisines = [
   { name: 'North Indian', slug: 'north-indian', cuisineSlug: 'desi' },
   { name: 'South Indian', slug: 'south-indian', cuisineSlug: 'desi' },
+  { name: 'Italian', slug: 'italian', cuisineSlug: 'multicuisine' },
+  { name: 'Mexican', slug: 'mexican', cuisineSlug: 'multicuisine' },
+  { name: 'American', slug: 'american', cuisineSlug: 'multicuisine' },
+  { name: 'Chinese', slug: 'chinese', cuisineSlug: 'multicuisine' },
 ]
 
 const mealPeriods = [
@@ -348,6 +352,113 @@ addSouthItems('Dinner Combos', ['dinner'], [
   'Uttapam Combo',
 ])
 
+const multicuisineItems = new Map()
+
+function addMulticuisineItems(subCuisineSlug, section, mealPeriodSlugs, names) {
+  for (const name of names) {
+    const key = `${subCuisineSlug}:${name.toLowerCase()}`
+    if (multicuisineItems.has(key)) {
+      const existing = multicuisineItems.get(key)
+      existing.mealPeriodSlugs = [...new Set([...existing.mealPeriodSlugs, ...mealPeriodSlugs])]
+      existing.sections = [...new Set([...existing.sections, section])]
+      continue
+    }
+    multicuisineItems.set(key, {
+      name,
+      subCuisineSlug,
+      section,
+      sections: [section],
+      mealPeriodSlugs,
+      price: '0.00',
+    })
+  }
+}
+
+addMulticuisineItems('italian', 'Breakfast', ['breakfast'], [
+  'Cheese Garlic Toast',
+  'Tomato Basil Toast',
+  'Veg Cheese Sandwich',
+  'Mushroom Cheese Toast',
+])
+addMulticuisineItems('italian', 'Lunch', ['lunch'], [
+  'Margherita Pizza', 'Farmhouse Pizza', 'Four Cheese Pizza',
+  'White Sauce Pasta', 'Red Sauce Pasta', 'Pink Sauce Pasta', 'Arrabbiata Pasta',
+  'Alfredo Pasta', 'Vegetable Lasagna', 'Pesto Pasta', 'Garlic Bread', 'Bruschetta',
+])
+addMulticuisineItems('italian', 'Dinner', ['dinner'], [
+  'Margherita Pizza', 'Farmhouse Pizza', 'Paneer Tikka Pizza', 'Veggie Supreme Pizza',
+  'Baked Mac and Cheese', 'Vegetable Lasagna', 'Penne Arrabbiata', 'Alfredo Pasta',
+  'Pesto Pasta', 'Garlic Bread with Cheese', 'Stuffed Mushroom', 'Italian Herb Rice',
+])
+addMulticuisineItems('italian', 'Combos', ['breakfast', 'lunch', 'dinner'], [
+  'Pizza + Garlic Bread', 'Pasta + Garlic Bread', 'Pizza + Cold Beverage', 'Pasta + Dessert',
+])
+
+addMulticuisineItems('mexican', 'Breakfast', ['breakfast'], [
+  'Mexican Veg Sandwich', 'Cheese Bean Toast', 'Breakfast Burrito', 'Mexican Potato Wrap',
+])
+addMulticuisineItems('mexican', 'Lunch', ['lunch'], [
+  'Veg Burrito', 'Mexican Rice Bowl', 'Bean Burrito Bowl', 'Veg Quesadilla',
+  'Cheese Quesadilla', 'Veg Tacos', 'Bean Tacos', 'Loaded Nachos', 'Mexican Rice',
+  'Refried Bean Bowl', 'Salsa and Tortilla Chips',
+])
+addMulticuisineItems('mexican', 'Dinner', ['dinner'], [
+  'Loaded Cheese Nachos', 'Veg Enchiladas', 'Veg Fajitas', 'Paneer Fajita Wrap',
+  'Mexican Burrito', 'Bean and Cheese Quesadilla', 'Mexican Rice with Beans',
+  'Crunchy Veg Tacos', 'Mexican Sizzler',
+])
+addMulticuisineItems('mexican', 'Combos', ['breakfast', 'lunch', 'dinner'], [
+  'Burrito + Beverage', 'Nachos + Salsa', 'Quesadilla + Mexican Rice', 'Taco Trio Combo',
+])
+
+addMulticuisineItems('american', 'Breakfast', ['breakfast'], [
+  'Classic Pancakes', 'Chocolate Pancakes', 'Waffles',
+  'French Toast (eggless vegetarian preparation)', 'Cheese Toast', 'Hash Browns',
+  'Veg Breakfast Sandwich',
+])
+addMulticuisineItems('american', 'Lunch', ['lunch'], [
+  'Classic Veg Burger', 'Cheese Burger', 'Paneer Burger', 'Crispy Veg Burger',
+  'Club Sandwich', 'Grilled Cheese Sandwich', 'Veg Sub Sandwich', 'French Fries',
+  'Peri Peri Fries', 'Loaded Cheese Fries', 'Onion Rings',
+])
+addMulticuisineItems('american', 'Dinner', ['dinner'], [
+  'Double Cheese Veg Burger', 'Paneer Tikka Burger', 'Mushroom Cheese Burger',
+  'Loaded Nacho Fries', 'Mac and Cheese', 'Baked Potato', 'Veg Hot Dog',
+  'American Veg Sizzler', 'BBQ Veg Sandwich', 'Cheesy Garlic Bread',
+])
+addMulticuisineItems('american', 'Combos', ['breakfast', 'lunch', 'dinner'], [
+  'Burger + Fries + Beverage', 'Sandwich + Fries', 'Pancakes + Beverage', 'Loaded Fries + Beverage',
+])
+
+addMulticuisineItems('chinese', 'Breakfast', ['breakfast'], [
+  'Veg Spring Rolls', 'Chinese Veg Sandwich', 'Schezwan Toast', 'Crispy Potato Bites',
+])
+addMulticuisineItems('chinese', 'Lunch', ['lunch'], [
+  'Veg Hakka Noodles', 'Schezwan Noodles', 'Chilli Garlic Noodles', 'Veg Fried Rice',
+  'Schezwan Fried Rice', 'Manchurian Fried Rice', 'Veg Manchurian Gravy',
+  'Veg Manchurian Dry', 'Chilli Paneer Gravy', 'Chilli Paneer Dry',
+  'Veg Spring Rolls', 'Honey Chilli Potato', 'Chinese Bhel',
+])
+addMulticuisineItems('chinese', 'Dinner', ['dinner'], [
+  'Paneer Chilli', 'Veg Manchurian', 'Crispy Corn', 'Chilli Mushroom',
+  'Veg Triple Schezwan Rice', 'Burnt Garlic Fried Rice', 'Singapore Noodles',
+  'Chilli Garlic Noodles', 'Veg Chowmein', 'Hot Garlic Paneer', 'American Chopsuey',
+  'Chinese Sizzler',
+])
+addMulticuisineItems('chinese', 'Combos', ['breakfast', 'lunch', 'dinner'], [
+  'Hakka Noodles + Manchurian', 'Fried Rice + Manchurian', 'Schezwan Rice + Chilli Paneer',
+  'Noodles + Spring Rolls', 'Chinese Mini Meal',
+])
+
+const multicuisineSeedItems = [...multicuisineItems.values()].map((item) => ({
+  id: `seed-multicuisine-${item.subCuisineSlug}-${slugify(item.name)}`,
+  name: item.name,
+  description: `${item.sections.join(' / ')} — vegetarian ${item.subCuisineSlug} café dish${item.name.startsWith('French Toast') ? ', prepared eggless' : ''}. Price to be confirmed.`,
+  price: item.price,
+  subCuisineSlug: item.subCuisineSlug,
+  mealPeriodSlugs: [...new Set(item.mealPeriodSlugs)],
+}))
+
 function slugify(value) {
   return value
     .toLowerCase()
@@ -418,7 +529,7 @@ const southItems = [...mergedSouthIndianItems.values()].map((item) => ({
   mealPeriodSlugs: item.mealPeriodSlugs,
 }))
 
-const menuItems = [...northItems, ...southItems]
+const menuItems = [...northItems, ...southItems, ...multicuisineSeedItems]
 
 async function seed() {
   const cuisineIds = new Map()
@@ -498,6 +609,25 @@ async function seed() {
     },
   })
 
+  const targetMulticuisineIds = new Set(multicuisineSeedItems.map((item) => item.id))
+  const existingSeedMulticuisineItems = await prisma.menuItem.findMany({
+    where: {
+      subCuisine: { cuisine: { slug: 'multicuisine' } },
+      id: { startsWith: 'seed-multicuisine-' },
+    },
+    select: { id: true },
+  })
+
+  await prisma.menuItem.deleteMany({
+    where: {
+      id: {
+        in: existingSeedMulticuisineItems
+          .map((item) => item.id)
+          .filter((id) => !targetMulticuisineIds.has(id)),
+      },
+    },
+  })
+
   for (const item of menuItems) {
     await prisma.menuItem.upsert({
       where: { id: item.id },
@@ -526,7 +656,7 @@ async function seed() {
     })
   }
 
-  console.log(`Seeded ${northItems.length} North Indian and ${southItems.length} South Indian menu items.`)
+  console.log(`Seeded ${northItems.length} North Indian, ${southItems.length} South Indian and ${multicuisineSeedItems.length} Multicuisine menu items.`)
 }
 
 try {
