@@ -1,37 +1,20 @@
 import { Link } from 'react-router-dom'
-import CategoryCard from '../components/CategoryCard.jsx'
 import Hero from '../components/Hero.jsx'
 import SectionHeading from '../components/SectionHeading.jsx'
-import menuCategories from '../data/menuCategories.js'
 import imageUrls from '../data/imageUrls.js'
 
-const foodCategories = Object.entries(menuCategories).map(([slug, category]) => ({
-  ...category,
-  to: `/menu/${slug}`,
-}))
+const cuisineCategories = [
+  { category: 'Italian', label: 'Pasta • pizza • cosy classics', description: 'Slow lunches, cheesy comforts, and a little romance in every bowl.', image: imageUrls.multicuisineMenu.italian, to: '/menu/italian', tone: 'orange' },
+  { category: 'Mexican', label: 'Bright • lively • full of zest', description: 'Colourful vegetarian plates with lime, salsa, and plenty of sparkle.', image: imageUrls.multicuisineMenu.mexican, to: '/menu/mexican', tone: 'lime' },
+  { category: 'Chinese', label: 'Wok-fresh • savoury • shareable', description: 'Wok-tossed favourites and bold flavours made for passing around.', image: imageUrls.multicuisineMenu.chinese, to: '/menu/chinese', tone: 'coral' },
+  { category: 'American', label: 'Big-hearted café classics', description: 'Burgers, brunches, and familiar favourites with a plant-powered twist.', image: imageUrls.multicuisineMenu.american, to: '/menu/american', tone: 'blue' },
+  { category: 'Indian', label: 'Indian • snacks • street food', description: 'Home-style favourites, crisp snacks, and lively street-food energy.', image: imageUrls.home.desiCategory, to: '/menu/indian', tone: 'yellow' },
+]
 
 function Home() {
   return (
     <>
       <Hero />
-
-      <section className="intro-section" id="our-story">
-        <div className="container intro-grid">
-          <div className="intro-art">
-            <img
-              src={imageUrls.home.cafeInterior}
-              alt="A sunny, welcoming café dining room"
-              loading="lazy"
-            />
-            <span className="intro-tag">stay a<br />little longer</span>
-          </div>
-          <div className="intro-copy">
-            <SectionHeading eyebrow="A place to exhale" title={<>Not just a café.<br /><em>Your little pause.</em></>} />
-            <p>We believe the best days have room for one more coffee and one more story. So we made a place for both: thoughtful plates, familiar flavours, and a chair that’s always yours.</p>
-            <Link className="text-link" to="/menu">Find your favourite <span aria-hidden="true">↗</span></Link>
-          </div>
-        </div>
-      </section>
 
       <section className="menu-preview" id="our-menu">
         <div className="container">
@@ -43,26 +26,67 @@ function Home() {
             />
             <Link className="text-link" to="/menu">Explore the menu <span aria-hidden="true">↗</span></Link>
           </div>
-          <div className="category-grid">
-            {foodCategories.map((item) => <CategoryCard key={item.category} {...item} />)}
+          <div className="landing-cuisine-grid">
+            {cuisineCategories.map((item) => (
+              <Link className={`landing-cuisine-card ${item.tone}`} key={item.category} to={item.to}>
+                <div className="landing-cuisine-photo">
+                  <img src={item.image} alt="" loading="lazy" />
+                  <span>{item.category}</span>
+                </div>
+                <div className="landing-cuisine-copy">
+                  <small>{item.label}</small>
+                  <h3>{item.category}</h3>
+                  <p>{item.description}</p>
+                  <span className="category-explore">Explore {item.category} <span aria-hidden="true">↗</span></span>
+                </div>
+              </Link>
+            ))}
           </div>
         </div>
       </section>
 
-      <section className="experience-section">
-        <div className="container experience-grid">
-          <div className="experience-photo">
-            <img src={imageUrls.home.cafeCounter} alt="Warm light falling across the café counter" loading="lazy" />
+      <section className="snack-section">
+        <div className="container snack-grid">
+          <div className="snack-copy">
+            <span className="eyebrow">Indian snacks & street food</span>
+            <h2>Small plates.<br /><em>Big energy.</em></h2>
+            <p>Chaat, crisp bites, spicy wraps, and the kind of snacks that turn a quick stop into a happy gathering.</p>
+            <Link className="button" to="/menu/desi">Explore Indian food <span className="arrow" aria-hidden="true">↗</span></Link>
           </div>
-          <div className="experience-copy">
-            <span className="eyebrow">Take your time</span>
-            <h2 className="section-title">Come for a cup.<br /><em>Make a day of it.</em></h2>
-            <p>Pull up a chair by the window, bring your favourite people, or just bring yourself. There’s always something good on the table and nowhere else you need to be.</p>
-            <Link className="button button-light" to="/menu">See what’s on <span className="arrow" aria-hidden="true">↗</span></Link>
-            <div className="experience-signoff">With love, from our little café</div>
+          <div className="snack-board">
+            <div className="snack-board-card snack-board-one"><span>Chaat</span><small>sweet • tangy • crunchy</small></div>
+            <div className="snack-board-card snack-board-two"><span>Street wraps</span><small>spiced • fresh • handheld</small></div>
+            <div className="snack-board-card snack-board-three"><span>Crisp bites</span><small>hot • golden • shareable</small></div>
           </div>
         </div>
       </section>
+
+      <section className="sips-sweets-section">
+        <div className="container">
+          <SectionHeading eyebrow="More to love" title={<>Sip something.<br /><em>Save room for sweet.</em></>} />
+          <div className="sips-sweets-grid">
+            <Link className="sips-card drinks-card" to="/menu">
+              <span className="sips-card-number">01</span>
+              <div>
+                <small>Fresh • fizzy • comforting</small>
+                <h3>Drinks</h3>
+                <p>Coffees, teas, coolers, and colourful sips for every kind of pause.</p>
+                <span className="category-explore">See drinks <span aria-hidden="true">↗</span></span>
+              </div>
+            </Link>
+            <Link className="sips-card desserts-card" to="/menu">
+              <span className="sips-card-number">02</span>
+              <div>
+                <small>Sweet • dreamy • joyful</small>
+                <h3>Desserts</h3>
+                <p>Warm bakes, chilled treats, and little celebrations for the end of the meal.</p>
+                <span className="category-explore">See desserts <span aria-hidden="true">↗</span></span>
+              </div>
+            </Link>
+          </div>
+        </div>
+      </section>
+
     </>
   )
 }
