@@ -3,6 +3,7 @@ import jwt from 'jsonwebtoken'
 import { getJwtConfig, JWT_ISSUER } from '../../config/jwt.js'
 import { ApiError } from '../../middleware/error.middleware.js'
 
+
 const passwordRounds = 12
 
 const publicUserFields = {
@@ -80,7 +81,21 @@ export async function authenticateUser(prisma, { email, password }) {
     select: { ...publicUserFields, passwordHash: true },
   })
 
-  if (!user || !(await bcrypt.compare(password, user.passwordHash))) {
+  console.log('Login diagnostics:', {
+    emailFound: Boolean(user),
+    hashExists: Boolean(user?.passwordHash),
+    hashFormatValid: /^\$2[aby]\$\d{2}\$/.test(user?.passwordHash ?? ''),
+  })
+
+  if (!user || !user.passwordHash) {
+    throw new ApiError(401, 'INVALID_CREDENTIALS', 'Email or password is incorrect.')
+  }
+
+  const passwordMatches = await bcrypt.compare(password, user.passwordHash)
+
+  console.log('Password matches:', passwordMatches)
+
+  if (!passwordMatches) {
     throw new ApiError(401, 'INVALID_CREDENTIALS', 'Email or password is incorrect.')
   }
 
