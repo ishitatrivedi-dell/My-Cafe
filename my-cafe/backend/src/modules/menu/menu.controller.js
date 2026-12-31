@@ -10,7 +10,10 @@ import {
 
 const slugSchema = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/).max(80)
 const itemIdSchema = z.string().regex(/^[A-Za-z0-9_-]{1,64}$/)
-const itemQuerySchema = z.object({ mealPeriod: slugSchema.optional() })
+const itemQuerySchema = z.object({
+  mealPeriod: slugSchema.optional(),
+  category: slugSchema.optional(),
+})
 
 export async function getCuisines(_request, response) {
   const cuisines = await listCuisines(prisma)
@@ -31,8 +34,8 @@ export async function getSubCuisine(request, response) {
 
 export async function getSubCuisineItems(request, response) {
   const slug = slugSchema.parse(request.params.slug)
-  const { mealPeriod } = itemQuerySchema.parse(request.query)
-  const items = await listSubCuisineItems(prisma, slug, mealPeriod)
+  const { mealPeriod, category } = itemQuerySchema.parse(request.query)
+  const items = await listSubCuisineItems(prisma, slug, mealPeriod, category)
   return response.status(200).json({ success: true, data: { items } })
 }
 

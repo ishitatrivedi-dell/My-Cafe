@@ -14,6 +14,25 @@ const subCuisines = [
   { name: 'Chinese', slug: 'chinese', cuisineSlug: 'multicuisine' },
 ]
 
+const categories = [
+  { name: 'Pizza', slug: 'pizza', cuisineSlug: 'multicuisine' },
+  { name: 'Italian Breads', slug: 'italian-breads', cuisineSlug: 'multicuisine' },
+  { name: 'Pasta', slug: 'pasta', cuisineSlug: 'multicuisine' },
+  { name: 'Baked Dishes', slug: 'baked-dishes', cuisineSlug: 'multicuisine' },
+  { name: 'Risotto & Rice', slug: 'risotto-rice', cuisineSlug: 'multicuisine' },
+  { name: 'Gnocchi', slug: 'gnocchi', cuisineSlug: 'multicuisine' },
+  { name: 'Starters', slug: 'starters', cuisineSlug: 'multicuisine' },
+  { name: 'Desserts', slug: 'desserts', cuisineSlug: 'multicuisine' },
+  { name: 'Tacos', slug: 'tacos', cuisineSlug: 'multicuisine' },
+  { name: 'Burritos & Wraps', slug: 'burritos-wraps', cuisineSlug: 'multicuisine' },
+  { name: 'Nachos', slug: 'nachos', cuisineSlug: 'multicuisine' },
+  { name: 'Quesadillas', slug: 'quesadillas', cuisineSlug: 'multicuisine' },
+  { name: 'Rice Bowls', slug: 'rice-bowls', cuisineSlug: 'multicuisine' },
+  { name: 'Enchiladas & Fajitas', slug: 'enchiladas-fajitas', cuisineSlug: 'multicuisine' },
+  { name: 'Mexican Sandwiches', slug: 'sandwiches', cuisineSlug: 'multicuisine' },
+  { name: 'Mexican Combos', slug: 'combos', cuisineSlug: 'multicuisine' },
+]
+
 const mealPeriods = [
   { name: 'Breakfast', slug: 'breakfast' },
   { name: 'Lunch', slug: 'lunch' },
@@ -394,6 +413,93 @@ addMulticuisineItems('italian', 'Combos', ['breakfast', 'lunch', 'dinner'], [
   'Pizza + Garlic Bread', 'Pasta + Garlic Bread', 'Pizza + Cold Beverage', 'Pasta + Dessert',
 ])
 
+function addItalianCategoryItems(rows) {
+  for (const row of rows) {
+    const [categorySlug, name, price] = row.split('|')
+    const key = `italian:${name.toLowerCase()}`
+    const existing = multicuisineItems.get(key)
+    if (existing) {
+      existing.categorySlug = categorySlug
+      existing.price = `${price}.00`
+      existing.section = categorySlug
+      existing.sections = [categorySlug]
+      existing.mealPeriodSlugs = ALL_DAY
+      continue
+    }
+    multicuisineItems.set(key, {
+      name,
+      subCuisineSlug: 'italian',
+      categorySlug,
+      section: categorySlug,
+      sections: [categorySlug],
+      mealPeriodSlugs: ALL_DAY,
+      price: `${price}.00`,
+    })
+  }
+}
+
+addItalianCategoryItems([
+  'pizza|Margherita Pizza|249', 'pizza|Farmhouse Pizza|289', 'pizza|Four Cheese Pizza|329',
+  'pizza|Veggie Supreme Pizza|319', 'pizza|Paneer Tikka Pizza|339', 'pizza|Mushroom Pizza|299', 'pizza|Pesto Pizza|319',
+  'italian-breads|Garlic Bread|149', 'italian-breads|Cheesy Garlic Bread|179', 'italian-breads|Bruschetta|189',
+  'italian-breads|Focaccia|199', 'italian-breads|Ciabatta|169', 'italian-breads|Herb Bread|159', 'italian-breads|Tomato Basil Toast|179',
+  'pasta|Alfredo Pasta|259', 'pasta|Arrabbiata Pasta|239', 'pasta|Pesto Pasta|269', 'pasta|Pink Sauce Pasta|259',
+  'pasta|White Sauce Pasta|249', 'pasta|Red Sauce Pasta|239', 'pasta|Mac and Cheese|229',
+  'baked-dishes|Vegetable Lasagna|289', 'baked-dishes|Baked Mac and Cheese|249', 'baked-dishes|Baked Ziti|269',
+  'baked-dishes|Vegetable Cannelloni|279', 'baked-dishes|Stuffed Shells|259',
+  'risotto-rice|Mushroom Risotto|289', 'risotto-rice|Vegetable Risotto|269', 'risotto-rice|Parmesan Risotto|299', 'risotto-rice|Italian Herb Rice|219',
+  'gnocchi|Potato Gnocchi|279', 'gnocchi|Tomato Gnocchi|269', 'gnocchi|Creamy Gnocchi|289', 'gnocchi|Pesto Gnocchi|299',
+  'starters|Caprese Salad|219', 'starters|Stuffed Mushrooms|239', 'starters|Fried Mozzarella|229',
+  'starters|Italian Croquettes|209', 'starters|Vegetable Antipasti|249', 'starters|Garlic Mushrooms|219',
+  'desserts|Eggless Tiramisu|199', 'desserts|Panna Cotta|189', 'desserts|Italian Cheesecake|219',
+  'desserts|Chocolate Cannoli|179', 'desserts|Gelato|159', 'desserts|Affogato|169',
+])
+
+function addMexicanCategoryItems(rows) {
+  for (const row of rows) {
+    const [categorySlug, name, price] = row.split('|')
+    const key = `mexican:${name.toLowerCase()}`
+    const existing = multicuisineItems.get(key)
+    if (existing) {
+      existing.categorySlug = categorySlug
+      existing.price = `${price}.00`
+      existing.section = categorySlug
+      existing.sections = [categorySlug]
+      existing.mealPeriodSlugs = ALL_DAY
+      continue
+    }
+    multicuisineItems.set(key, {
+      name,
+      subCuisineSlug: 'mexican',
+      categorySlug,
+      section: categorySlug,
+      sections: [categorySlug],
+      mealPeriodSlugs: ALL_DAY,
+      price: `${price}.00`,
+    })
+  }
+}
+
+addMexicanCategoryItems([
+  'tacos|Classic Veg Tacos|199', 'tacos|Crunchy Veg Tacos|219', 'tacos|Mexican Bean Tacos|209',
+  'tacos|Cheese Tacos|229', 'tacos|Paneer Tacos|249', 'tacos|Loaded Veg Tacos|239', 'tacos|Spicy Schezwan-Style Mexican Tacos|259',
+  'burritos-wraps|Classic Veg Burrito|249', 'burritos-wraps|Mexican Bean Burrito|239', 'burritos-wraps|Cheese Burrito|259',
+  'burritos-wraps|Paneer Burrito|279', 'burritos-wraps|Mexican Rice Burrito|269', 'burritos-wraps|Veg Breakfast Burrito|229',
+  'burritos-wraps|Mexican Potato Wrap|219', 'burritos-wraps|Paneer Fajita Wrap|279',
+  'nachos|Classic Nachos|199', 'nachos|Loaded Cheese Nachos|249', 'nachos|Mexican Salsa Nachos|229',
+  'nachos|Bean and Cheese Nachos|239', 'nachos|Jalapeño Cheese Nachos|249', 'nachos|Supreme Veg Nachos|269',
+  'quesadillas|Classic Veg Quesadilla|229', 'quesadillas|Cheese Quesadilla|239', 'quesadillas|Mexican Bean Quesadilla|249',
+  'quesadillas|Paneer Quesadilla|269', 'quesadillas|Mushroom Quesadilla|259', 'quesadillas|Loaded Cheese Quesadilla|279',
+  'rice-bowls|Mexican Rice Bowl|249', 'rice-bowls|Bean Burrito Bowl|259', 'rice-bowls|Mexican Veg Rice Bowl|269',
+  'rice-bowls|Spicy Mexican Rice Bowl|279', 'rice-bowls|Mexican Paneer Rice Bowl|289', 'rice-bowls|Mexican Corn and Bean Bowl|249',
+  'enchiladas-fajitas|Veg Enchiladas|279', 'enchiladas-fajitas|Cheese Enchiladas|289', 'enchiladas-fajitas|Bean Enchiladas|269',
+  'enchiladas-fajitas|Veg Fajitas|269', 'enchiladas-fajitas|Paneer Fajitas|299', 'enchiladas-fajitas|Mexican Sizzler|329',
+  'sandwiches|Mexican Veg Sandwich|199', 'sandwiches|Mexican Cheese Sandwich|219', 'sandwiches|Spicy Bean Sandwich|229',
+  'sandwiches|Grilled Mexican Paneer Sandwich|249', 'sandwiches|Mexican Corn and Cheese Sandwich|239',
+  'combos|Burrito + Beverage|349', 'combos|Nachos + Salsa|329', 'combos|Quesadilla + Mexican Rice|369',
+  'combos|Taco Trio Combo|399', 'combos|Mexican Rice Bowl + Beverage|379', 'combos|Loaded Nachos + Beverage|389', 'combos|Mexican Sandwich + Fries|349',
+])
+
 addMulticuisineItems('mexican', 'Breakfast', ['breakfast'], [
   'Mexican Veg Sandwich', 'Cheese Bean Toast', 'Breakfast Burrito', 'Mexican Potato Wrap',
 ])
@@ -456,6 +562,7 @@ const multicuisineSeedItems = [...multicuisineItems.values()].map((item) => ({
   description: `${item.sections.join(' / ')} — vegetarian ${item.subCuisineSlug} café dish${item.name.startsWith('French Toast') ? ', prepared eggless' : ''}. Price to be confirmed.`,
   price: item.price,
   subCuisineSlug: item.subCuisineSlug,
+  categorySlug: item.categorySlug,
   mealPeriodSlugs: [...new Set(item.mealPeriodSlugs)],
 }))
 
@@ -559,6 +666,25 @@ async function seed() {
     subCuisineIds.set(subCuisine.slug, savedSubCuisine.id)
   }
 
+  const categoryIds = new Map()
+  for (const category of categories) {
+    const savedCategory = await prisma.category.upsert({
+      where: {
+        cuisineId_slug: {
+          cuisineId: cuisineIds.get(category.cuisineSlug),
+          slug: category.slug,
+        },
+      },
+      update: { name: category.name },
+      create: {
+        name: category.name,
+        slug: category.slug,
+        cuisineId: cuisineIds.get(category.cuisineSlug),
+      },
+    })
+    categoryIds.set(category.slug, savedCategory.id)
+  }
+
   const mealPeriodIds = new Map()
   for (const mealPeriod of mealPeriods) {
     const savedMealPeriod = await prisma.mealPeriod.upsert({
@@ -636,6 +762,7 @@ async function seed() {
         description: item.description,
         price: item.price,
         subCuisineId: subCuisineIds.get(item.subCuisineSlug),
+        categoryId: categoryIds.get(item.categorySlug) ?? null,
         isAvailable: true,
       },
       create: {
@@ -644,6 +771,7 @@ async function seed() {
         description: item.description,
         price: item.price,
         subCuisineId: subCuisineIds.get(item.subCuisineSlug),
+        categoryId: categoryIds.get(item.categorySlug) ?? null,
       },
     })
 

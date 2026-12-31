@@ -26,6 +26,7 @@ model Cuisine {
   name        String
   slug        String       @unique
   subCuisines SubCuisine[]
+  categories  Category[]
 }
 
 model SubCuisine {
@@ -39,6 +40,18 @@ model SubCuisine {
   @@unique([cuisineId, name])
 }
 
+model Category {
+  id        String     @id @default(cuid())
+  cuisineId String
+  name      String
+  slug      String
+  cuisine   Cuisine    @relation(fields: [cuisineId], references: [id], onDelete: Cascade)
+  menuItems MenuItem[]
+
+  @@unique([cuisineId, slug])
+  @@unique([cuisineId, name])
+}
+
 model MealPeriod {
   id        String               @id @default(cuid())
   name      String
@@ -49,6 +62,7 @@ model MealPeriod {
 model MenuItem {
   id           String               @id @default(cuid())
   subCuisineId String
+  categoryId   String?
   name         String
   description  String               @db.Text
   price        Decimal              @db.Decimal(10, 2)
@@ -57,9 +71,11 @@ model MenuItem {
   createdAt    DateTime             @default(now())
   updatedAt    DateTime             @updatedAt
   subCuisine   SubCuisine           @relation(fields: [subCuisineId], references: [id], onDelete: Cascade)
+  category     Category?            @relation(fields: [categoryId], references: [id], onDelete: SetNull)
   mealPeriods  MenuItemMealPeriod[]
 
   @@index([subCuisineId, isAvailable])
+  @@index([categoryId, isAvailable])
 }
 
 model MenuItemMealPeriod {

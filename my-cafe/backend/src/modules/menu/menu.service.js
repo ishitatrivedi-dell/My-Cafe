@@ -71,7 +71,7 @@ export async function getSubCuisineBySlug(prisma, slug) {
   return { ...details, mealPeriods: uniqueMealPeriods(menuItems) }
 }
 
-export async function listSubCuisineItems(prisma, slug, mealPeriodSlug) {
+export async function listSubCuisineItems(prisma, slug, mealPeriodSlug, categorySlug) {
   const subCuisine = await prisma.subCuisine.findUnique({
     where: { slug },
     select: { id: true },
@@ -100,8 +100,10 @@ export async function listSubCuisineItems(prisma, slug, mealPeriodSlug) {
       subCuisineId: subCuisine.id,
       isAvailable: true,
       ...(mealPeriodId ? { mealPeriods: { some: { mealPeriodId } } } : {}),
+      ...(categorySlug ? { category: { slug: categorySlug } } : {}),
     },
     include: {
+      category: { select: { id: true, name: true, slug: true } },
       mealPeriods: {
         select: { mealPeriod: { select: mealPeriodFields } },
       },
