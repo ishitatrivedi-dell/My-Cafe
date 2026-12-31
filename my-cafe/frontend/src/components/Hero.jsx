@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom'
 import imageUrls from '../data/imageUrls.js'
 import { useAuth } from '../context/useAuth.js'
 
@@ -19,8 +18,8 @@ function Hero() {
           <h1 className="hero-title">Taste the<br />good <em>life.</em></h1>
           <p>A colourful table of café favourites, world cuisines, and plant-powered comfort — all made with a little more heart.</p>
           <div className="hero-actions">
-            <Link className="button" to="/#our-menu">Explore the menu <span className="arrow" aria-hidden="true">↗</span></Link>
-            <a className="text-link" href="#our-story">Meet our café <span aria-hidden="true">↓</span></a>
+            <a className="button" href="/#our-menu">Explore the menu <span className="arrow" aria-hidden="true">↗</span></a>
+            <a className="text-link" href="/#our-story">Meet our café <span aria-hidden="true">↓</span></a>
           </div>
         </div>
         <div className="hero-visual">

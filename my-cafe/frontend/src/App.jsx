@@ -5,8 +5,10 @@ import Home from './pages/Home.jsx'
 import Menu from './pages/Menu.jsx'
 import DesiMenu from './pages/DesiMenu.jsx'
 import MulticuisineMenu from './pages/MulticuisineMenu.jsx'
-import MexicanMenu from './pages/MexicanMenu.jsx'
-import ItalianMenu from './pages/ItalianMenu.jsx'
+import MexicanLanding from './pages/MexicanLanding.jsx'
+import MexicanCategoryMenu from './pages/MexicanCategoryMenu.jsx'
+import ItalianLanding from './pages/ItalianLanding.jsx'
+import ItalianCategoryMenu from './pages/ItalianCategoryMenu.jsx'
 import CuisineMenu from './pages/CuisineMenu.jsx'
 import Cart from './pages/Cart.jsx'
 import { CartProvider } from './context/CartContext.jsx'
@@ -38,8 +40,10 @@ function SiteLayout() {
           <Route path="/menu/multicuisine/italian" element={<Navigate to="/menu/italian" replace />} />
           <Route path="/menu/multicuisine/chinese" element={<Navigate to="/menu/chinese" replace />} />
           <Route path="/menu/multicuisine/american" element={<Navigate to="/menu/american" replace />} />
-          <Route path="/menu/mexican" element={<MexicanMenu />} />
-          <Route path="/menu/italian" element={<ItalianMenu />} />
+          <Route path="/menu/mexican" element={<MexicanLanding />} />
+          <Route path="/menu/mexican/:categorySlug" element={<MexicanCategoryMenu />} />
+          <Route path="/menu/italian" element={<ItalianLanding />} />
+          <Route path="/menu/italian/:categorySlug" element={<ItalianCategoryMenu />} />
           <Route path="/menu/chinese" element={<CuisineMenu cuisine="Chinese" eyebrow="The full Chinese menu" title="Pick a favourite." description="Wok-tossed favourites, crisp bites, and generous vegetarian comfort." items={chineseItems} combos={chineseCombos} palette="red" />} />
           <Route path="/menu/american" element={<CuisineMenu cuisine="American" eyebrow="The full American menu" title="Pick a favourite." description="Big-hearted burgers, sandwiches, fries, and café classics." items={americanItems} combos={americanCombos} palette="blue" />} />
           <Route path="/menu/indian" element={<CuisineMenu cuisine="Indian" eyebrow="The full Indian menu" title="Pick a favourite." description="Home-style favourites, crisp street bites, and comforting plates." items={indianItems} combos={indianCombos} palette="yellow" />} />

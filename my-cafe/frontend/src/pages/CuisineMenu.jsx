@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom'
 import { useCart } from '../context/useCart.js'
 
 function CuisineMenu({ cuisine, eyebrow, title, description, items, combos, palette = 'green' }) {
@@ -13,6 +12,7 @@ function CuisineMenu({ cuisine, eyebrow, title, description, items, combos, pale
     <div className={`mexican-page cuisine-page cuisine-${palette}`}>
       <section className="mexican-hero">
         <div className="mexican-hero-copy">
+          <a className="cuisine-back-link" href="/#our-menu"><span aria-hidden="true">←</span> Back to menu</a>
           <span className="mexican-kicker">Vegetarian {cuisine} café • made fresh</span>
           <h1>A colourful<br />{cuisine} <em>table.</em></h1>
           <p>{description}</p>
@@ -34,9 +34,13 @@ function CuisineMenu({ cuisine, eyebrow, title, description, items, combos, pale
           <div className="mexican-menu-grid">
             {items.map((item, index) => (
               <article className="mexican-menu-card cuisine-menu-card" key={item}>
-                <span className="mexican-menu-number">{String(index + 1).padStart(2, '0')}</span>
-                <div>
+                <div className="menu-card-visual">
+                  <span className="mexican-menu-number">{String(index + 1).padStart(2, '0')}</span>
+                  <strong>{item.slice(0, 2).toUpperCase()}</strong>
+                </div>
+                <div className="menu-card-body">
                   <h3>{item}</h3>
+                  <p>Fresh vegetarian favourite made for sharing.</p>
                   <span>Vegetarian</span>
                   <button type="button" onClick={() => order(item)}>Order now</button>
                 </div>
@@ -54,8 +58,8 @@ function CuisineMenu({ cuisine, eyebrow, title, description, items, combos, pale
             </div>
           )}
           <div className="mexican-menu-footer">
-            <p>Looking for another cuisine?</p>
-            <Link className="mexican-button mexican-button-dark" to="/menu/multicuisine">Back to cuisines <span aria-hidden="true">↗</span></Link>
+            <p>Want to see the full menu?</p>
+            <a className="mexican-button mexican-button-dark" href="/#our-menu">Back to menu <span aria-hidden="true">↗</span></a>
           </div>
         </div>
       </section>

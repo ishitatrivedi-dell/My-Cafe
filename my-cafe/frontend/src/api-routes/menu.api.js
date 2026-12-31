@@ -18,7 +18,13 @@ export async function getSubCuisine(slug, config = {}) {
 export async function getSubCuisineItems(slug, mealPeriod, config = {}) {
   const response = await apiClient.get(
     `/menu/sub-cuisines/${encodeURIComponent(slug)}/items`,
-    { ...config, params: mealPeriod ? { mealPeriod } : undefined },
+    {
+      ...config,
+      params: {
+        ...(mealPeriod ? { mealPeriod } : {}),
+        ...(config.params?.category ? { category: config.params.category } : {}),
+      },
+    },
   )
   return response.data.data.items
 }

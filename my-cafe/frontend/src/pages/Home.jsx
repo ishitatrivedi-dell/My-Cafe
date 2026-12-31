@@ -11,10 +11,58 @@ const cuisineCategories = [
   { category: 'Indian', label: 'Indian • snacks • street food', description: 'Home-style favourites, crisp snacks, and lively street-food energy.', image: imageUrls.home.desiCategory, to: '/menu/indian', tone: 'yellow' },
 ]
 
+const toneStyles = {
+  orange: {
+    overlay: 'bg-[#ef6a24]/35',
+    badge: 'bg-[#f1b83f] text-[#493127]',
+    border: 'border-t-[#ef6a24]',
+    action: 'text-[#8d4a32]',
+  },
+  lime: {
+    overlay: 'bg-[#91b83c]/35',
+    badge: 'bg-[#91b83c] text-[#fffdf4]',
+    border: 'border-t-[#91b83c]',
+    action: 'text-[#5f7926]',
+  },
+  coral: {
+    overlay: 'bg-[#d75a48]/35',
+    badge: 'bg-[#d75a48] text-[#fffdf4]',
+    border: 'border-t-[#d75a48]',
+    action: 'text-[#a13d31]',
+  },
+  blue: {
+    overlay: 'bg-[#3eaaa2]/35',
+    badge: 'bg-[#3eaaa2] text-[#fffdf4]',
+    border: 'border-t-[#3eaaa2]',
+    action: 'text-[#247d77]',
+  },
+  yellow: {
+    overlay: 'bg-[#f1b83f]/35',
+    badge: 'bg-[#f1b83f] text-[#493127]',
+    border: 'border-t-[#f1b83f]',
+    action: 'text-[#9a6810]',
+  },
+}
+
 function Home() {
   return (
     <>
       <Hero />
+
+      <section className="intro-section" id="our-story">
+        <div className="container intro-grid">
+          <div className="intro-art">
+            <img src={imageUrls.home.multicuisineCategory} alt="A colourful vegetarian café table" loading="lazy" />
+            <span className="intro-tag">Freshly made<br />with heart</span>
+          </div>
+          <div className="intro-copy">
+            <span className="eyebrow">Meet our café</span>
+            <h2 className="section-title">A warm table.<br /><em>A happy appetite.</em></h2>
+            <p>Mivora Café brings colourful vegetarian food, familiar comforts, and world-inspired flavours together in one relaxed place. Everything is made for sharing, lingering, and returning for another favourite.</p>
+            <a className="text-link" href="#our-menu">See what’s on the menu <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+      </section>
 
       <section className="menu-preview" id="our-menu">
         <div className="container">
@@ -26,18 +74,25 @@ function Home() {
             />
             <Link className="text-link" to="/menu">Explore the menu <span aria-hidden="true">↗</span></Link>
           </div>
-          <div className="landing-cuisine-grid">
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {cuisineCategories.map((item) => (
-              <Link className={`landing-cuisine-card ${item.tone}`} key={item.category} to={item.to}>
-                <div className="landing-cuisine-photo">
-                  <img src={item.image} alt="" loading="lazy" />
-                  <span>{item.category}</span>
+              <Link
+                className="group block overflow-hidden rounded-[18px] bg-[#fffdf4] shadow-[0_10px_28px_rgba(73,49,39,.12)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_16px_36px_rgba(73,49,39,.18)]"
+                key={item.category}
+                to={item.to}
+              >
+                <div className="relative h-[230px] overflow-hidden bg-[#493127]">
+                  <img className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105" src={item.image} alt="" loading="lazy" />
+                  <div className={`absolute inset-0 ${toneStyles[item.tone].overlay}`} />
+                  <span className={`absolute left-4 top-4 px-3 py-2 text-[10px] font-bold uppercase tracking-[.12em] ${toneStyles[item.tone].badge}`}>{item.category}</span>
                 </div>
-                <div className="landing-cuisine-copy">
-                  <small>{item.label}</small>
-                  <h3>{item.category}</h3>
-                  <p>{item.description}</p>
-                  <span className="category-explore">Explore {item.category} <span aria-hidden="true">↗</span></span>
+                <div className={`min-h-[235px] border-t-[7px] px-6 py-6 ${toneStyles[item.tone].border}`}>
+                  <small className="block text-[9px] font-bold uppercase tracking-[.12em] text-[#8d4a32]">{item.label}</small>
+                  <h3 className="my-2 font-[var(--serif)] text-[30px] font-normal leading-tight text-[#70283e]">{item.category}</h3>
+                  <p className="min-h-[52px] text-[13px] leading-[1.7] text-[#756456]">{item.description}</p>
+                  <span className={`mt-5 inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[.12em] ${toneStyles[item.tone].action}`}>
+                    Explore {item.category} <span aria-hidden="true">↗</span>
+                  </span>
                 </div>
               </Link>
             ))}
