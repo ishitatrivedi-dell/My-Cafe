@@ -1,5 +1,5 @@
 import { useCart } from '../context/useCart.js'
-
+// carts menu
 const menuItems = [
   'Margherita Pizza',
   'Farmhouse Pizza',
